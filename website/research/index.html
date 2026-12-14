@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Research and results · SMQR Pay</title>
+    <meta name="description" content="Measured results, the threat model and attack tests for SMQR, a Makerere University final-year project." />
+    <meta name="theme-color" content="#fbfbfd" />
+    <script>
+      (function () {
+        var p = null;
+        try { p = localStorage.getItem("smqr.theme"); } catch (e) {}
+        var t = p === "light" || p === "dark" ? p : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        var r = document.documentElement;
+        r.dataset.theme = t;
+        r.style.colorScheme = t;
+        if (t === "dark") document.querySelector('meta[name="theme-color"]').setAttribute("content", "#000000");
+      })();
+    </script>
+    <meta property="og:title" content="Research and results · SMQR Pay" />
+    <meta property="og:description" content="Measured results, the threat model and attack tests for SMQR, a Makerere University final-year project." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module">
+      import { mount } from "/src/entry.tsx";
+      import { Research } from "/src/pages/Research.tsx";
+      mount("research", "../", Research);
+    </script>
+  </body>
+</html>

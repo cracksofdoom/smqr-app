@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>The protocol · SMQR Pay</title>
+    <meta name="description" content="SMQR adds a security template and an Ed25519 provider signature to standard EMVCo merchant QR codes." />
+    <meta name="theme-color" content="#fbfbfd" />
+    <script>
+      (function () {
+        var p = null;
+        try { p = localStorage.getItem("smqr.theme"); } catch (e) {}
+        var t = p === "light" || p === "dark" ? p : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        var r = document.documentElement;
+        r.dataset.theme = t;
+        r.style.colorScheme = t;
+        if (t === "dark") document.querySelector('meta[name="theme-color"]').setAttribute("content", "#000000");
+      })();
+    </script>
+    <meta property="og:title" content="The protocol · SMQR Pay" />
+    <meta property="og:description" content="SMQR adds a security template and an Ed25519 provider signature to standard EMVCo merchant QR codes." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module">
+      import { mount } from "/src/entry.tsx";
+      import { Protocol } from "/src/pages/Protocol.tsx";
+      mount("protocol", "../", Protocol);
+    </script>
+  </body>
+</html>

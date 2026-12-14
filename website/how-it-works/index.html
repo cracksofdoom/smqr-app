@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>How it works · SMQR Pay</title>
+    <meta name="description" content="How SMQR Pay stops a swapped QR code: a provider signature, the shop shown before you pay, and five checks." />
+    <meta name="theme-color" content="#fbfbfd" />
+    <script>
+      (function () {
+        var p = null;
+        try { p = localStorage.getItem("smqr.theme"); } catch (e) {}
+        var t = p === "light" || p === "dark" ? p : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        var r = document.documentElement;
+        r.dataset.theme = t;
+        r.style.colorScheme = t;
+        if (t === "dark") document.querySelector('meta[name="theme-color"]').setAttribute("content", "#000000");
+      })();
+    </script>
+    <meta property="og:title" content="How it works · SMQR Pay" />
+    <meta property="og:description" content="How SMQR Pay stops a swapped QR code: a provider signature, the shop shown before you pay, and five checks." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module">
+      import { mount } from "/src/entry.tsx";
+      import { HowItWorks } from "/src/pages/HowItWorks.tsx";
+      mount("how", "../", HowItWorks);
+    </script>
+  </body>
+</html>

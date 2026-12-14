@@ -1,0 +1,21 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+*.log
+
+# Firebase config (per environment)
+apps/mobile/android/app/google-services.json
+apps/mobile/ios/**/GoogleService-Info.plist
+*.keystore
+!debug.keystore
+xaui.llm.md
+
+# Full-size simulator captures (scripts/capture-screenshots.mjs keeps resized copies in docs/screenshots)
+docs/screenshots/raw/
+*.pdf

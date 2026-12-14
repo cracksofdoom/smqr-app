@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>For merchants · SMQR Pay</title>
+    <meta name="description" content="Per-sale codes, instant payment alerts, and USSD for merchants without a smartphone." />
+    <meta name="theme-color" content="#fbfbfd" />
+    <script>
+      (function () {
+        var p = null;
+        try { p = localStorage.getItem("smqr.theme"); } catch (e) {}
+        var t = p === "light" || p === "dark" ? p : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        var r = document.documentElement;
+        r.dataset.theme = t;
+        r.style.colorScheme = t;
+        if (t === "dark") document.querySelector('meta[name="theme-color"]').setAttribute("content", "#000000");
+      })();
+    </script>
+    <meta property="og:title" content="For merchants · SMQR Pay" />
+    <meta property="og:description" content="Per-sale codes, instant payment alerts, and USSD for merchants without a smartphone." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module">
+      import { mount } from "/src/entry.tsx";
+      import { Merchants } from "/src/pages/Merchants.tsx";
+      mount("merchants", "../", Merchants);
+    </script>
+  </body>
+</html>

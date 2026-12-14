@@ -1,0 +1,14 @@
+{
+  "name": "smqr-app",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Signed merchant QR (SMQR) payment platform: API, shared library and mobile app",
+  "workspaces": ["packages/smqr", "apps/api"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "npm run build -w packages/smqr && npm run build -w apps/api",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present"
+  }
+}

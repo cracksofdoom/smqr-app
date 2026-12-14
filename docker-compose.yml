@@ -1,0 +1,45 @@
+# Local stack: PostgreSQL, Redis, API, worker, and an nginx TLS front end.
+# Secrets come from apps/api/.env (not committed). Start: docker compose up --build
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: smqr
+      POSTGRES_USER: smqr
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in your shell or .env}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U smqr"], interval: 5s, retries: 10 }
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: [redisdata:/data]
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 5s, retries: 10 }
+  api:
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    env_file: apps/api/.env
+    environment:
+      DATABASE_URL: postgres://smqr:${POSTGRES_PASSWORD}@postgres:5432/smqr
+      REDIS_URL: redis://redis:6379/0
+      TRUST_PROXY: "true"
+      MIGRATE_ON_START: "true"
+    depends_on: { postgres: { condition: service_healthy }, redis: { condition: service_healthy } }
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+  worker:
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    command: ["node", "dist/worker.js"]
+    env_file: apps/api/.env
+    environment:
+      DATABASE_URL: postgres://smqr:${POSTGRES_PASSWORD}@postgres:5432/smqr
+      REDIS_URL: redis://redis:6379/0
+    depends_on: [api]
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+  nginx:
+    image: nginx:1.27-alpine
+    ports: ["443:443"]
+    volumes:
+      - ./deploy/nginx/smqr.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./deploy/certs:/etc/nginx/certs:ro
+    depends_on: [api]
+volumes: { pgdata: {}, redisdata: {} }
